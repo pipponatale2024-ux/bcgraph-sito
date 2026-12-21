@@ -18,6 +18,13 @@ window.BC = {
     { id: "web", nome: "Web e multimedia", servizio: "Web e multimedia",
       testo: "Siti web, virtual tour, servizi fotografici, editing video e video wall." }
   ],
+  laboratorio: [
+    { img: "lab-stampa-digitale", nome: "Stampa digitale", w: 725, h: 648 },
+    { img: "lab-plotter", nome: "Stampa grande formato", w: 800, h: 749 },
+    { img: "lab-taglio-piano", nome: "Taglio e fustellatura", w: 658, h: 610 },
+    { img: "lab-incisione-laser", nome: "Taglio e incisione laser", w: 592, h: 450 },
+    { img: "lab-controllo-colore", nome: "Controllo del colore", w: 549, h: 517 }
+  ],
   /* grande: true = occupa due colonne nel mosaico */
   lavori: [
     { img: "stand-confcommercio", cat: "stand", titolo: "Stand per Confcommercio Roma", w: 800, h: 589, grande: true },
@@ -42,6 +49,14 @@ window.BC = {
     { img: "stampa-salini", cat: "stampa", titolo: "Company profile Salini", w: 549, h: 517 },
     { img: "gadget-premio", cat: "gadget", titolo: "Trofeo in plexiglass", w: 1000, h: 710 },
     { img: "grafica-flotta", cat: "grafica", titolo: "Grafica per flotta aziendale", w: 549, h: 508 },
+    { img: "segnaletica-insegna-negozio", cat: "segnaletica", titolo: "Insegna per salone di bellezza", w: 549, h: 517, grande: true },
+    { img: "stampa-grande-formato", cat: "stampa", titolo: "Stampa grande formato a parete", w: 550, h: 508 },
+    { img: "stand-salini", cat: "stand", titolo: "Espositore per Salini", w: 549, h: 517 },
+    { img: "web-studio-foto", cat: "web", titolo: "Servizi fotografici in studio", w: 540, h: 517 },
+    { img: "stampa-catalogo-hotel", cat: "stampa", titolo: "Catalogo per hotel", w: 549, h: 500 },
+    { img: "stand-espositivo", cat: "stand", titolo: "Stand espositivo", w: 482, h: 400 },
+    { img: "web-riprese-drone", cat: "web", titolo: "Riprese aeree con drone", w: 549, h: 517 },
+    { img: "stampa-riviste", cat: "stampa", titolo: "Riviste e magazine", w: 601, h: 566 },
     { img: "web-video-wall", cat: "web", titolo: "Video wall", w: 694, h: 653 }
   ]
 };

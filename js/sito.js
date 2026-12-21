@@ -38,10 +38,14 @@
   $("#elenco-servizi").addEventListener("click", e => { const a = e.target.closest("a[data-cat]"); if (a) filtra(a.dataset.cat); });
   $("#servizio").insertAdjacentHTML("beforeend", categorie.map(c => `<option>${c.servizio}</option>`).join("") + "<option>Altro</option>");
 
+  /* Laboratorio */
+  $("#laboratorio").innerHTML = window.BC.laboratorio.map(m => `
+    <li><img src="img/${m.img}.webp" width="${m.w}" height="${m.h}" loading="lazy" alt="${m.nome}"><span>${m.nome}</span></li>`).join("");
+
   /* Comparse allo scorrimento */
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visto"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".intesta, .servizi-intro, .elenco-servizi li, .chi-siamo > *, .contatti > *").forEach(el => { el.classList.add("compare"); io.observe(el); });
+    document.querySelectorAll(".intesta, .servizi-intro, .elenco-servizi li, .chi-foto, .chi-testo, .laboratorio, .contatti > *").forEach(el => { el.classList.add("compare"); io.observe(el); });
   }
 
   /* Modulo */

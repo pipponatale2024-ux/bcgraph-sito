@@ -98,6 +98,12 @@ p{margin:0}
 
 /* Chi siamo */
 .chi-siamo{max-width:var(--max);margin:0 auto;padding:clamp(64px,8vw,128px) var(--margine);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.chi-foto{margin:0}
+.chi-foto img{width:100%;aspect-ratio:1200/852;object-fit:cover;border-radius:0 62% 0 0/0 48% 0 0}
+.laboratorio{grid-column:1/-1;margin-top:clamp(24px,4vw,56px)}
+.laboratorio ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.laboratorio img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid #e4e7e9;border-radius:4px;padding:8px}
+.laboratorio span{display:block;margin-top:10px;font-size:14px}
 .segnaposto{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,var(--nebbia) 0 14px,#e8ebed 14px 28px);display:grid;place-items:center;text-align:center;color:var(--ardesia-testo);font-size:14px;border-radius:0 62% 0 0/0 48% 0 0}
 .chi-testo p{margin-top:24px;color:var(--ardesia-testo)}
 
@@ -140,6 +146,7 @@ p{margin:0}
 @media (max-width:1000px){
   .mosaico{grid-template-columns:repeat(3,minmax(0,1fr))}
   .elenco-servizi{grid-template-columns:1fr}
+  .laboratorio ul{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:820px){
   .testata{gap:16px;padding-top:12px;padding-bottom:12px}
@@ -152,6 +159,7 @@ p{margin:0}
   .intesta{grid-template-columns:1fr}
   .servizi-intro{position:static}
   .mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .laboratorio ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .modulo{grid-template-columns:1fr}
   .azioni .btn{flex:1 1 100%}
 }

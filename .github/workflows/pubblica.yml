@@ -7,8 +7,16 @@ jobs:
   ftp:
     runs-on: ubuntu-latest
     steps:
+      - name: Controlla i dati FTP
+        id: ftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then echo "Dati FTP non ancora inseriti: caricamento saltato."; echo "pronto=no" >> "$GITHUB_OUTPUT"; else echo "pronto=si" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.ftp.outputs.pronto == 'si'
       - name: Carica via FTP
+        if: steps.ftp.outputs.pronto == 'si'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
