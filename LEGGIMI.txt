@@ -1,0 +1,16 @@
+SITO BC GRAPH - ANTEPRIMA (passo 2: design della home)
+
+Caricare tutto il contenuto della cartella nella root del dominio su Netsons (public_html).
+
+DA SOSTITUIRE / COMPLETARE
+- img/*.webp: le foto attuali sono prese dalla brochure 2026 (bassa risoluzione).
+  Sostituire con foto originali, stesso nome file, formato WebP o JPG qualità 75-80,
+  lato lungo 1000-1400 px (hero: 1800-2000 px). Se cambia il formato, aggiornare js/contenuti.js.
+- js/contenuti.js: elenco lavori (titolo, categoria, file, larghezza/altezza) e testi dei servizi.
+- index.html: numero WhatsApp (wa.me/39...), P.IVA, testo "Chi siamo", foto sede/team,
+  link all'informativa privacy (pagina da creare).
+- invia.php: casella mittente del dominio ($MITTENTE).
+- Prima di andare online: togliere <meta name="robots" content="noindex, nofollow"> da index.html.
+
+PESI
+- Font: Poppins self-hosted, 3 file woff2 (~24 KB). JS ~9 KB. Nessuna libreria esterna, nessun cookie.
