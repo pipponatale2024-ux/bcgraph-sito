@@ -159,6 +159,17 @@ p{margin:0}
 .vista p{padding:14px 20px;font-size:15px}
 .chiudi{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 
+/* Pulsanti fissi, solo mobile */
+.fissi{display:none}
+@media (max-width:820px){
+  .fissi{display:block}
+  .fisso{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 14px rgba(32,38,43,.25);transition:transform .3s var(--curva)}
+  .fisso:active{transform:scale(.94)}
+  .fisso-tel{left:16px;background:var(--inchiostro);color:#fff}
+  .fisso-wa{right:16px;background:#25d366;color:#fff}
+  .piede{padding-bottom:96px}
+}
+
 /* Tablet e mobile */
 @media (max-width:1000px){
   .mosaico{grid-template-columns:repeat(3,minmax(0,1fr))}
