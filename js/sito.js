@@ -34,7 +34,16 @@
 
   /* Servizi */
   $("#elenco-servizi").innerHTML = categorie.map(c => `
-    <li><h3>${c.servizio}</h3><p>${c.testo}</p><a href="#lavori" data-cat="${c.id}">Vedi i lavori di ${c.nome.toLowerCase()}</a></li>`).join("");
+    <li>
+      <img src="img/${c.foto}.webp" width="${c.w}" height="${c.h}" loading="lazy" alt="${c.servizio}">
+      <div>
+        <h3>${c.servizio}</h3>
+        ${c.testo.map(t => `<p>${t}</p>`).join("")}
+        ${c.elenco ? `<ul>${c.elenco.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+        ${c.dopo ? `<p>${c.dopo}</p>` : ""}
+        <a href="#lavori" data-cat="${c.id}">Vedi i lavori di ${c.nome.toLowerCase()}</a>
+      </div>
+    </li>`).join("");
   $("#elenco-servizi").addEventListener("click", e => { const a = e.target.closest("a[data-cat]"); if (a) filtra(a.dataset.cat); });
   $("#servizio").insertAdjacentHTML("beforeend", categorie.map(c => `<option>${c.servizio}</option>`).join("") + "<option>Altro</option>");
 
@@ -42,10 +51,23 @@
   $("#laboratorio").innerHTML = window.BC.laboratorio.map(m => `
     <li><img src="img/${m.img}.webp" width="${m.w}" height="${m.h}" loading="lazy" alt="${m.nome}"><span>${m.nome}</span></li>`).join("");
 
+  /* Brochure */
+  const pagine = Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(2, "0"));
+  $("#sfoglia").innerHTML = pagine.map(n => `
+    <li><button type="button" class="apri-pagina" data-n="${n}" aria-label="Ingrandisci pagina ${Number(n)}">
+      <img src="img/brochure/pagina-${n}.webp" width="900" height="900" loading="lazy" alt="Brochure BC Graph, pagina ${Number(n)}">
+    </button></li>`).join("");
+  $("#sfoglia").addEventListener("click", e => {
+    const b = e.target.closest(".apri-pagina"); if (!b) return;
+    $("#vista-img").src = `img/brochure/pagina-${b.dataset.n}.webp`; $("#vista-img").alt = `Brochure, pagina ${Number(b.dataset.n)}`;
+    $("#vista-testo").textContent = `Brochure 2026 · pagina ${Number(b.dataset.n)} di 13`;
+    vista.showModal();
+  });
+
   /* Comparse allo scorrimento */
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visto"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".intesta, .servizi-intro, .elenco-servizi li, .chi-foto, .chi-testo, .laboratorio, .contatti > *").forEach(el => { el.classList.add("compare"); io.observe(el); });
+    document.querySelectorAll(".intesta, .servizi-intro, .elenco-servizi > li, .chi-foto, .chi-testo, .laboratorio, .brochure-testo, .contatti > *").forEach(el => { el.classList.add("compare"); io.observe(el); });
   }
 
   /* Modulo */

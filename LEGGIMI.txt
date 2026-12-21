@@ -9,6 +9,7 @@ DA SOSTITUIRE / COMPLETARE
 - js/contenuti.js: elenco lavori (titolo, categoria, file, larghezza/altezza) e testi dei servizi.
 - index.html: numero WhatsApp (wa.me/39...), P.IVA, testo "Chi siamo", foto sede/team,
   link all'informativa privacy (pagina da creare).
+- brochure/BCGraph-brochure-2026.pdf e img/brochure/pagina-XX.webp: se cambia la brochure, sostituire il PDF e rigenerare le 13 anteprime (900x900 px).
 - invia.php: casella mittente del dominio ($MITTENTE).
 - Prima di andare online: togliere <meta name="robots" content="noindex, nofollow"> da index.html.
 
